@@ -16,12 +16,15 @@ public class Tutor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NonNull
     @Column(name = "TX_NOME")
     private String nome;
 
+    @NonNull
     @Column(name = "TX_EMAIL")
     private String email;
 
+    @NonNull
     @Column(name = "TX_ESPECIALIDADE")
     private EspecialidadeEnum especialidade;
 

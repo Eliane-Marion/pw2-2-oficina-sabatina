@@ -62,6 +62,40 @@ OficinaController {
         }
         return ResponseEntity.notFound().build();
     }
+    @PostMapping("/{id}/inscrever")
+    public ResponseEntity<?> inscrever(@PathVariable Long id) {
 
+        // Buscar oficina pelo ID
+        var oficina = oficinaRepository.findById(id);
+
+        // Verificar se a oficina existe
+        if (!oficina.isPresent()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // Verificar se a oficina está lotada
+        if (oficina.get().getLotada() ||
+                oficina.get().getTotalInscritos() >= oficina.get().getVagasMaximas()) {
+
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Não há vagas restantes para esta oficina!");
+        }
+
+        // Incrementar o número de inscritos
+        oficina.get().setTotalInscritos(
+                oficina.get().getTotalInscritos() + 1
+        );
+
+        // Verificar se atingiu o limite de vagas
+        if (oficina.get().getTotalInscritos().equals(oficina.get().getVagasMaximas())) {
+
+            oficina.get().setLotada(true);
+        }
+
+        // Salvar alterações no banco
+        var oficinaAtualizada = oficinaRepository.save(oficina.get());
+
+        return ResponseEntity.ok(oficinaAtualizada);
+    }
 
 }
