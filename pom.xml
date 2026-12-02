@@ -27,7 +27,11 @@
 		<url/>
 	</scm>
 	<properties>
+<<<<<<< HEAD
 		<java.version>17</java.version>
+=======
+		<java.version>26</java.version>
+>>>>>>> b22c593 (etapa 4 - validações e tratamento de erros)
 	</properties>
 	<dependencies>
 
